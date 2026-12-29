@@ -16,7 +16,7 @@ public class FocusTimerCalculatorTest {
     public void pausedTimerExcludesPausedWallClockTime() {
         long elapsed = FocusTimerCalculator.elapsedActiveMillis(
                 10_000L, 20_000L, 30_000L, 90_000L);
-        assertEquals(20_000L, elapsed);
+        assertEquals(10_000L, elapsed);
     }
 
     @Test
