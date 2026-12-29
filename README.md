@@ -1,6 +1,6 @@
 # APEX
 
-APEX is a native Java Android application. Version 0.2 preserves the v0.1 dark interface and local task dashboard while adding a persistent Focus Engine and a shared Room data foundation.
+APEX is a native Java Android application. Version 0.3 builds on the v0.1 dashboard and v0.2 Focus Engine with local syllabus, assessments, academic evidence, analytics, and cautious concept mastery.
 
 ## Build
 
@@ -26,10 +26,16 @@ The application supports Android 10 (API 29) and later.
 
 ## Version 0.2 scope
 
-- Home and Plan remain functional with Room-backed local task storage.
+- Home, Plan, and Focus remain available with local Room-backed storage.
+- Manage subjects, chapters, topics, and concepts; Physics, Chemistry, and Mathematics are seeded on first run.
+- Tasks support priority, subject/chapter, deadlines, estimated duration, daily/weekly/revision/backlog type, completion time, and focus-session association.
+- Record assessments with marks, accuracy, duration, date, chapter coverage, mistake categories, and independently evaluated status.
+- VERITAS records study and assessment evidence, supports confidence correction, and distinguishes activity from verified results.
+- Mastery requires repeated verified results; a completed syllabus checkbox alone never assigns mastery.
+- Stats are derived from recorded sessions, syllabus, tests, revisions, mistakes, mastery records, and evidence.
+- The Room migration preserves v0.1 tasks and v0.2 data; destructive migration fallback is disabled.
 - Focus timer uses wall-clock elapsed time, preserves pause and restart state, and records completed and incomplete sessions locally.
-- Focus, Lecture, and Recovery profiles are available.
-- Optional Usage Access monitoring records foreground-app interruptions and provides a safe blocking interface and manual pause override.
-- Emergency calling, system settings and essential system functions are not intentionally blocked.
-- Short detection inside the official YouTube app is not claimed or implemented; only foreground-app interruption detection is available.
-- Adaptive scheduling, academic evidence capture, and cloud AI remain future milestones.
+- Focus, Lecture, and Recovery profiles and optional Usage Access interruption monitoring remain available.
+- Official YouTube Shorts detection, OCR/handwriting, cloud AI, and automated adaptive scheduling are not implemented.
+
+The CI workflow runs the Android 10 database migration tests on an emulator, in addition to unit tests and the debug APK build.

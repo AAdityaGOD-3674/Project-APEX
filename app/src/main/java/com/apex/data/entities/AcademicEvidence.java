@@ -7,9 +7,16 @@ import androidx.room.PrimaryKey;
 public class AcademicEvidence {
     @PrimaryKey(autoGenerate = true)
     public long id;
-    public long conceptId;
+    public Long conceptId;
+    public Long subjectId;
+    public Long chapterId;
+    public String sessionId;
+    public Long testId;
+    public String evidenceType;
     public String sourceType;
+    public String source;
     public String confidence;
+    public String verificationStatus;
     public String evidenceSummary;
     public long capturedAtMillis;
 

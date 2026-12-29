@@ -18,6 +18,16 @@ public final class StudyTask {
     private boolean completed;
     @ColumnInfo(name = "created_at")
     private long createdAtMillis;
+    public Long subjectId;
+    public Long chapterId;
+    @ColumnInfo(defaultValue = "'NORMAL'")
+    public String priority = "NORMAL";
+    @ColumnInfo(defaultValue = "'STUDY'")
+    public String taskType = "STUDY";
+    @ColumnInfo(defaultValue = "0")
+    public long estimatedDurationMillis;
+    public Long actualCompletedAtMillis;
+    public String associatedSessionId;
 
     public StudyTask() {
         createdAtMillis = System.currentTimeMillis();
@@ -71,4 +81,19 @@ public final class StudyTask {
     public void setCreatedAtMillis(long createdAtMillis) {
         this.createdAtMillis = createdAtMillis;
     }
+
+    public Long getSubjectId() { return subjectId; }
+    public void setSubjectId(Long subjectId) { this.subjectId = subjectId; }
+    public Long getChapterId() { return chapterId; }
+    public void setChapterId(Long chapterId) { this.chapterId = chapterId; }
+    public String getPriority() { return priority; }
+    public void setPriority(String priority) { this.priority = priority; }
+    public String getTaskType() { return taskType; }
+    public void setTaskType(String taskType) { this.taskType = taskType; }
+    public long getEstimatedDurationMillis() { return estimatedDurationMillis; }
+    public void setEstimatedDurationMillis(long duration) { estimatedDurationMillis = duration; }
+    public Long getActualCompletedAtMillis() { return actualCompletedAtMillis; }
+    public void setActualCompletedAtMillis(Long completedAt) { actualCompletedAtMillis = completedAt; }
+    public String getAssociatedSessionId() { return associatedSessionId; }
+    public void setAssociatedSessionId(String sessionId) { associatedSessionId = sessionId; }
 }

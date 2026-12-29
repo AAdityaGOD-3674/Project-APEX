@@ -9,6 +9,9 @@ public class StudySession {
     @PrimaryKey
     @NonNull
     public String id;
+    public Long subjectId;
+    public Long chapterId;
+    public String activityDescription;
     public long startedAtMillis;
     public long activeElapsedMillis;
     public long pausedElapsedMillis;

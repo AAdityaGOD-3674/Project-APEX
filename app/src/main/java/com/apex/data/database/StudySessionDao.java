@@ -27,6 +27,12 @@ public interface StudySessionDao {
     @Query("SELECT * FROM study_sessions WHERE endedAtMillis >= :dayStart AND endedAtMillis < :dayEnd AND completed = 1")
     List<StudySession> getCompletedInRange(long dayStart, long dayEnd);
 
+    @Query("SELECT * FROM study_sessions WHERE endedAtMillis >= :start AND endedAtMillis < :end AND completed = 1")
+    List<StudySession> getCompletedBetween(long start, long end);
+
     @Query("SELECT * FROM study_sessions ORDER BY startedAtMillis DESC LIMIT 30")
     List<StudySession> getRecent();
+
+    @Query("SELECT * FROM study_sessions WHERE subjectId = :subjectId AND completed = 1 ORDER BY endedAtMillis DESC LIMIT 30")
+    List<StudySession> getRecentForSubject(long subjectId);
 }

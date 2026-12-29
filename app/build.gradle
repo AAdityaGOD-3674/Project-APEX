@@ -18,8 +18,9 @@ android {
         applicationId 'com.apex'
         minSdk 29
         targetSdk 29
-        versionCode 1
-        versionName '0.2'
+        versionCode 2
+        versionName '0.3'
+        testInstrumentationRunner 'android.test.InstrumentationTestRunner'
     }
 
     compileOptions {

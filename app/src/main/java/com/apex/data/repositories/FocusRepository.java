@@ -5,6 +5,7 @@ import android.content.Context;
 import com.apex.data.database.ApexDatabase;
 import com.apex.data.entities.Distraction;
 import com.apex.data.entities.StudySession;
+import com.apex.data.entities.StudyTask;
 
 import java.util.Calendar;
 import java.util.List;
@@ -37,6 +38,17 @@ public final class FocusRepository {
         database.studySessionDao().update(session);
     }
 
+    public void associateSessionWithTask(String sessionId, StudyTask task) {
+        StudySession session = database.studySessionDao().getById(sessionId);
+        if (session == null) {
+            throw new IllegalStateException("The focus session no longer exists");
+        }
+        session.subjectId = task.getSubjectId();
+        session.chapterId = task.getChapterId();
+        session.activityDescription = task.getTitle();
+        database.studySessionDao().update(session);
+    }
+
     public StudySession getById(String id) {
         return database.studySessionDao().getById(id);
     }
@@ -59,6 +71,10 @@ public final class FocusRepository {
         calendar.add(Calendar.DAY_OF_YEAR, 1);
         return database.studySessionDao()
                 .getCompletedInRange(dayStart, calendar.getTimeInMillis());
+    }
+
+    public List<StudySession> getCompletedBetween(long start, long end) {
+        return database.studySessionDao().getCompletedBetween(start, end);
     }
 
     public void recordDistraction(String sessionId, String packageName, String disposition) {
