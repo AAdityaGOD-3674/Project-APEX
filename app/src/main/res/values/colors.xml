@@ -1,0 +1,11 @@
+<resources>
+    <color name="apex_background">#080A0E</color>
+    <color name="apex_surface">#101722</color>
+    <color name="apex_surface_raised">#151F2D</color>
+    <color name="apex_blue">#1769FF</color>
+    <color name="apex_ice">#54B8FF</color>
+    <color name="apex_orange">#FF8A24</color>
+    <color name="apex_text">#E8EDF5</color>
+    <color name="apex_muted">#91A0B4</color>
+    <color name="apex_border">#263244</color>
+</resources>

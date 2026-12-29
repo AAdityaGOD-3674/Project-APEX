@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">APEX</string>
+    <string name="app_tagline">PERSONAL ACADEMIC SYSTEM</string>
+    <string name="navigation_home">HOME</string>
+    <string name="navigation_plan">PLAN</string>
+    <string name="navigation_focus">FOCUS</string>
+    <string name="navigation_ai">AI</string>
+    <string name="navigation_stats">STATS</string>
+</resources>
