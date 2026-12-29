@@ -2,10 +2,12 @@ package com.apex.data.entities;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
+import androidx.annotation.NonNull;
 
 @Entity(tableName = "study_sessions")
 public class StudySession {
     @PrimaryKey
+    @NonNull
     public String id;
     public long startedAtMillis;
     public long activeElapsedMillis;

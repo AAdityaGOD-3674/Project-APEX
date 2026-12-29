@@ -2,6 +2,7 @@ package com.apex.data.entities;
 
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 @Entity(tableName = "study_tasks")
@@ -22,6 +23,7 @@ public final class StudyTask {
         createdAtMillis = System.currentTimeMillis();
     }
 
+    @Ignore
     public StudyTask(long id, String title, Long dueAtMillis, boolean completed) {
         this.id = id;
         this.title = title;
