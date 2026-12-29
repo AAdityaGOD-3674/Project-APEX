@@ -1,6 +1,6 @@
 # APEX
 
-APEX is a native Java Android application. Version 0.1 establishes the dark interface, five-destination navigation, and local academic task storage.
+APEX is a native Java Android application. Version 0.2 preserves the v0.1 dark interface and local task dashboard while adding a persistent Focus Engine and a shared Room data foundation.
 
 ## Build
 
@@ -24,11 +24,12 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 The application supports Android 10 (API 29) and later.
 
-## Version 0.1 scope
+## Version 0.2 scope
 
-- Home dashboard with an editable daily study target and an honest indication that focus time is not tracked yet.
-- Plan page with locally stored tasks, optional due dates, completion, and removal.
-- Functional HOME, PLAN, FOCUS, AI, and STATS navigation.
-- SQLite storage for tasks and SharedPreferences for the daily target.
-
-Focus tracking, adaptive scheduling, academic evidence analysis, and cloud AI are not implemented in this milestone.
+- Home and Plan remain functional with Room-backed local task storage.
+- Focus timer uses wall-clock elapsed time, preserves pause and restart state, and records completed and incomplete sessions locally.
+- Focus, Lecture, and Recovery profiles are available.
+- Optional Usage Access monitoring records foreground-app interruptions and provides a safe blocking interface and manual pause override.
+- Emergency calling, system settings and essential system functions are not intentionally blocked.
+- Short detection inside the official YouTube app is not claimed or implemented; only foreground-app interruption detection is available.
+- Adaptive scheduling, academic evidence capture, and cloud AI remain future milestones.

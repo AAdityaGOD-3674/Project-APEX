@@ -2,6 +2,14 @@ plugins {
     id 'com.android.application'
 }
 
+def roomVersion = "2.6.1"
+
+dependencies {
+    implementation "androidx.room:room-runtime:${roomVersion}"
+    annotationProcessor "androidx.room:room-compiler:${roomVersion}"
+    testImplementation 'junit:junit:4.13.2'
+}
+
 android {
     namespace 'com.apex'
     compileSdk 35
@@ -11,7 +19,7 @@ android {
         minSdk 29
         targetSdk 29
         versionCode 1
-        versionName '0.1'
+        versionName '0.2'
     }
 
     compileOptions {
