@@ -3,6 +3,7 @@ package com.apex.data.repositories;
 import android.content.Context;
 
 import com.apex.data.database.ApexDatabase;
+import com.apex.data.database.MistakeRecordDao;
 import com.apex.data.entities.AcademicEvidence;
 import com.apex.data.entities.Chapter;
 import com.apex.data.entities.Concept;
