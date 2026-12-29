@@ -388,11 +388,15 @@ public final class MainActivity extends Activity {
         input.setHint("Minutes per day");
         input.setSelection(input.getText().length());
         int padding = dp(24);
+        LinearLayout inputContainer = new LinearLayout(this);
+        inputContainer.setPadding(padding, dp(8), padding, 0);
+        inputContainer.addView(input, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle("Daily study target")
                 .setMessage("Set a target between 15 minutes and 12 hours.")
-                .setView(input, padding, dp(8), padding, 0)
+                .setView(inputContainer)
                 .setNegativeButton("CANCEL", null)
                 .setPositiveButton("SAVE", null)
                 .create();
